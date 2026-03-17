@@ -1,0 +1,157 @@
+class NodoDoble:
+    def __init__(self, valor):
+        self.valor = valor
+        self.sig = None
+        self.ant = None
+
+
+class ListaEnlazadaDoble:
+    def __init__(self):
+        self.inicio = None
+
+    def insertar_inicio(self, valor):
+        nuevo_nodo = NodoDoble(valor)
+        if self.inicio is not None:
+            nuevo_nodo.sig = self.inicio
+            self.inicio.ant = nuevo_nodo
+        self.inicio = nuevo_nodo
+
+    def insertar_final(self, valor):
+        nuevo_nodo = NodoDoble(valor)
+        if self.inicio is None:
+            self.inicio = nuevo_nodo
+            return
+        temp = self.inicio
+        while temp.sig:
+            temp = temp.sig
+        temp.sig = nuevo_nodo
+        nuevo_nodo.ant = temp
+
+    def mostrar_normal(self):
+        temp = self.inicio
+        while temp:
+            print(temp.valor, end=" <-> ")
+            temp = temp.sig
+        print("None")
+
+    def mostrar_inverso(self):
+        temp = self.inicio
+        if temp is None:
+            return
+        while temp.sig:
+            temp = temp.sig
+        while temp:
+            print(temp.valor, end=" <-> ")
+            temp = temp.ant
+        print("None")
+
+    def insertar_posicion(self, valor, pos):
+        nuevo_nodo = NodoDoble(valor)
+        if pos == 0:
+            self.insertar_inicio(valor)
+            return
+        temp = self.inicio
+        indice = 0
+        while temp and indice < pos - 1:
+            temp = temp.sig
+            indice += 1
+        if temp is None:
+            return
+        nuevo_nodo.sig = temp.sig
+        if temp.sig:
+            temp.sig.ant = nuevo_nodo
+        temp.sig = nuevo_nodo
+        nuevo_nodo.ant = temp
+
+    def insertar_despues(self, buscado, valor):
+        temp = self.inicio
+        while temp:
+            if temp.valor == buscado:
+                nuevo_nodo = NodoDoble(valor)
+                nuevo_nodo.sig = temp.sig
+                if temp.sig:
+                    temp.sig.ant = nuevo_nodo
+                temp.sig = nuevo_nodo
+                nuevo_nodo.ant = temp
+                return
+            temp = temp.sig
+
+    def eliminar(self, valor):
+        temp = self.inicio
+        while temp:
+            if temp.valor == valor:
+                if temp.ant:
+                    temp.ant.sig = temp.sig
+                else:
+                    self.inicio = temp.sig
+                if temp.sig:
+                    temp.sig.ant = temp.ant
+                return
+            temp = temp.sig
+
+    def modificar_posicion(self, pos, nuevo_valor):
+        temp = self.inicio
+        indice = 0
+        while temp:
+            if indice == pos:
+                temp.valor = nuevo_valor
+                return
+            temp = temp.sig
+            indice += 1
+
+    def suma_nodos(self):
+        temp = self.inicio
+        total = 0
+        while temp:
+            total += temp.valor
+            temp = temp.sig
+        return total
+
+    def ordenar_menor_mayor(self):
+        if self.inicio is None:
+            return
+        temp = self.inicio
+        while temp:
+            siguiente = temp.sig
+            while siguiente:
+                if temp.valor > siguiente.valor:
+                    temp.valor, siguiente.valor = siguiente.valor, temp.valor
+                siguiente = siguiente.sig
+            temp = temp.sig
+
+    def ordenar_mayor_menor(self):
+        if self.inicio is None:
+            return
+        temp = self.inicio
+        while temp:
+            siguiente = temp.sig
+            while siguiente:
+                if temp.valor < siguiente.valor:
+                    temp.valor, siguiente.valor = siguiente.valor, temp.valor
+                siguiente = siguiente.sig
+            temp = temp.sig
+
+
+lista_doble = ListaEnlazadaDoble()
+lista_doble.insertar_inicio(5)
+lista_doble.insertar_inicio(2)
+lista_doble.insertar_final(10)
+lista_doble.insertar_posicion(7, 1)
+lista_doble.insertar_despues(5, 6)
+
+print("Lista normal:")
+lista_doble.mostrar_normal()
+
+print("Lista inversa:")
+lista_doble.mostrar_inverso()
+
+print("Suma de nodos:", lista_doble.suma_nodos())
+
+lista_doble.ordenar_menor_mayor()
+print("Orden menor a mayor:")
+lista_doble.mostrar_normal()
+
+lista_doble.ordenar_mayor_menor()
+print("Orden mayor a menor:")
+lista_doble.mostrar_normal()
+
